@@ -1,0 +1,4 @@
+[submodule "src/scene_edited_dust3r/dust3r"]
+	path = src/scene_edited_dust3r/dust3r
+	url = https://github.com/naver/dust3r
+	ignore = dirty
