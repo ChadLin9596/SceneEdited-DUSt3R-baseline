@@ -18,12 +18,7 @@ def chunkify(n, size):
         yield np.arange(start, end)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--scene-id", required=True)
-    parser.add_argument("--scene-version", required=True)
-    parser.add_argument("--output", required=True)
-    args = parser.parse_args()
+def main(args):
 
     origin_scene = scene_db.OriginalScene(args.scene_id)
     edited_scene = scene_db.EditedScene(args.scene_id, args.scene_version)
@@ -116,5 +111,15 @@ def main():
         json.dump(metrics, f, indent=2)
 
 
+def parse_args():
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--scene-id", required=True)
+    parser.add_argument("--scene-version", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    return args
+
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    main(args)

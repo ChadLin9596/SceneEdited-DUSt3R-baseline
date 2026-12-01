@@ -4,6 +4,8 @@ import sys
 _dir = os.path.abspath(os.path.dirname(__file__))
 sys.path.append(os.path.join(_dir, "dust3r"))
 
+import gc
+import torch
 import numpy as np
 import shutil
 import tempfile
@@ -12,14 +14,15 @@ import warnings
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-import dust3r.utils.path_to_croco  # noqa
+# import .dust3r.dust3r.utils.path_to_croco  # noqa
+from .dust3r.dust3r.utils import path_to_croco  # noqa
 
-from dust3r.utils.device import to_numpy
-from dust3r.model import AsymmetricCroCo3DStereo
-from dust3r.image_pairs import make_pairs
-from dust3r.utils.image import load_images
-from dust3r.inference import inference
-from dust3r.cloud_opt import global_aligner, GlobalAlignerMode
+from .dust3r.dust3r.utils.device import to_numpy
+from .dust3r.dust3r.model import AsymmetricCroCo3DStereo
+from .dust3r.dust3r.image_pairs import make_pairs
+from .dust3r.dust3r.utils.image import load_images
+from .dust3r.dust3r.inference import inference
+from .dust3r.dust3r.cloud_opt import global_aligner, GlobalAlignerMode
 
 _model = None
 
@@ -36,6 +39,16 @@ def _get_model():
     _model.to("cuda").eval()
     _model.eval()
     return _model
+
+
+def _clear_model():
+
+    global _model
+    if _model is not None:
+        del _model
+        _model = None
+        gc.collect()
+        torch.cuda.empty_cache()
 
 
 def get_reconstruction_from_image_files(
